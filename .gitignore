@@ -1,0 +1,8 @@
+bots.json
+.api_token
+.webhook_signing_secret
+*_signing_secret
+*.env
+.env
+__pycache__/
+*.pyc

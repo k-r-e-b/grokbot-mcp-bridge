@@ -1,0 +1,17 @@
+{
+  "default_bot": "default",
+  "bots": {
+    "default": {
+      "description": "General-purpose Grok Bot webhook assistant",
+      "webhook_url": "https://api2.cursor.sh/automations/webhook/<webhook-id>",
+      "signing_secret_file": ".webhook_signing_secret",
+      "signature_header": "X-Webhook-Signature"
+    },
+    "research": {
+      "description": "Example second bot; delete or edit this entry",
+      "webhook_url": "https://api2.cursor.sh/automations/webhook/<another-webhook-id>",
+      "signing_secret_file": ".research_signing_secret",
+      "signature_header": "X-Webhook-Signature"
+    }
+  }
+}

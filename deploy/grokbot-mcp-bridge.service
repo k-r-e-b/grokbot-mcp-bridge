@@ -1,0 +1,37 @@
+# systemd unit template. Replace the placeholders:
+#   <service-user>  a dedicated unprivileged user, e.g. grokbot
+#   <install-dir>   where the repo lives, e.g. /opt/grokbot-mcp-bridge
+# Secret files must be owned by <service-user> with chmod 600.
+[Unit]
+Description=grokbot-mcp-bridge (MCP + HTTP bridge for Grok Bot webhook routines)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=<service-user>
+Group=<service-user>
+WorkingDirectory=<install-dir>
+ExecStart=/usr/bin/env python3 <install-dir>/server.py
+
+Environment=PYTHONUNBUFFERED=1
+Environment=PORT=8787
+Environment=BOTS_CONFIG_FILE=<install-dir>/bots.json
+Environment=API_TOKEN_FILE=<install-dir>/.api_token
+# URL the bot routines can reach to deliver results to /callback:
+Environment=CALLBACK_BASE_URL=http://bridge.example.ts.net:8787
+# Or load settings from a file instead (see .env.example):
+#EnvironmentFile=<install-dir>/.env
+
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
